@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Parcial</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Top bar -->
+  <div class="top-bar">
+    <div class="top-bar-left"><span>ES | CO</span></div>
+    <div class="top-bar-middle">
+      <div class="marquee">
+        <div class="marquee-content" id="marquee-content">
+          <span class="marquee-item">Proyecto Web</span>
+          <span class="marquee-item">node.js</span>
+          <span class="marquee-item">Express</span>
+          <span class="marquee-item"> HTML</span>
+          <span class="marquee-item">Fetch API</span>
+        </div>
+        <div class="marque">
+          <button class="prev" onclick="changemarquee(-1)">&#10094;</button>
+          <button class="next" onclick="changemarquee(1)">&#10095;</button>
+        </div>
+      </div>
+    </div>
+    <div class="top-bar-right">
+      <a href="#contact">Ayuda</a>
+      <a href="#concepts">Conceptos</a>
+    </div>
+  </div>
+<!-- Barra Sticky de Redes Sociales -->
+    <div class="social-bar">
+        <a href="https://nodejs.org/es" target="_blank">
+            <img src="img/nodo-js.png" alt="" />
+        </a>
+        <a href="https://es.wikipedia.org/wiki/JavaScript" target="_blank">
+            <img src="img/jslogo.png" alt="" />
+        </a>
+        <a href="https://www.json.org/json-es.html" target="_blank">
+            <img src="img/archivo-json.png" alt="Instagram" />
+        </a>
+        </a>
+    </div>
+
+  <!-- Navbar -->
+  <div class="navbar" id="navbar">
+    <div class="navbar-icons">
+       <a href="#"><img src="img/logo.png" alt="" class=""></a>
+    </div>
+   
+    <nav>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#npm-node">NPM & Node.js</a></li>
+        <li><a href="#servidores">Servidores Web</a></li>
+        <li><a href="#apis">APIs & Fetch</a></li>
+        <li><a href="#js">JavaScript</a></li>
+        <li><a href="#demo">Demo CRUD</a></li>
+      </ul>
+    </nav>
+    <div class="navbar-icons">
+      <a href="#"><img src= ></a>
+      <a href="#"><img src= ></a>
+      <a href="#"><img src= ></a>
+    </div>
+  </div>
+
+  <!-- Main banner / carrusel -->
+  <section class="main-banner" id="inicio">
+    <div class="carousel">
+      <div class="slides" id="slides">
+        <div class="slide active">
+          <img src="img/nodecarrusel.webp" alt="Banner 1">
+          <div class="text-overlay">
+            <h1>Proyecto Web: Frontend + Backend</h1>
+            <h2>Integración práctica con Node.js y Fetch API</h2>
+            <p>Aprende cómo se comunican cliente y servidor mediante una API REST.</p>
+            <button onclick="document.getElementById('npm-node').scrollIntoView({behavior:'smooth'})">Aprender</button>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="img/servidoresweb.png" alt="Banner 2">
+        </div>
+      </div>
+      <div class="controls">
+        <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="next" onclick="changeSlide(1)">&#10095;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN: NPM & Node.js -->
+  <section class="section" id="npm-node">
+    <div class="section-image">
+      <img src="img/node2.png" alt="Node.js">
+    </div>
+    <div class="section-text">
+      <h1>¿Qué es NPM con Node.js?</h1>
+      <p><strong>NPM</strong> (Node Package Manager) es el gestor de paquetes para Node.js. Permite instalar y administrar librerías y herramientas. <em>Node.js</em> es un entorno de ejecución de JavaScript en el servidor que permite crear servidores y aplicaciones.</p>
+      <h3>Configuración de un entorno de desarrollo</h3>
+      <p>Instalar Node.js, usar un editor como VSCode, configurar <code>package.json</code> con <code>npm init</code>, y mantener variables sensibles en <code>.env</code>.</p>
+      <h3>Creación de un servidor web con Node.js</h3>
+      <pre><code>const express = require('express');
+const app = express();
+app.get('/', (req,res) =&gt; res.send('Hola mundo'));
+app.listen(4000);</code></pre>
+    </div>
+    <div class="section-image">
+      <img src="img/npm.svg" alt="NPM">
+    </div>
+  </section>
+
+  <!-- SECCIÓN: Servidores Web -->
+  <div class="gallery" id="servidores">
+    <div class="gallery-item">
+      <div class="image-container">
+        <img src="img/servidor2.avif" alt="Servidor" class="active">
+      </div>
+    </div>
+    <div class="gallery-content">
+      <h2>¿Qué son Servidores Web?</h2>
+      <p>Son programas que reciben peticiones (requests) y devuelven respuestas (responses). Pueden servir archivos estáticos o APIs. En este proyecto usamos Express para crear rutas y middlewares.</p>
+      <h3>Configuración básica</h3>
+      <p>Definir puerto, middlewares (CORS, body parsing), manejo de errores y logs.</p>
+      <h3>Manejo de rutas, peticiones y respuestas</h3>
+      <p>Rutas como <code>/api/items</code> responden según el método HTTP (GET, POST, PUT, DELETE). El servidor procesa y responde JSON.</p>
+    </div>
+  </div>
+
+  <!-- SECCIÓN: APIs, Fetch y JSON -->
+  <section class="section" id="apis">
+    <div class="section-text1">
+      <h2>¿Para qué consumir APIs?</h2>
+      <p>Para obtener o enviar datos a un servidor, integrar servicios externos y separar responsabilidades entre frontend y backend.</p>
+      <h3>Uso de Fetch API</h3>
+      <pre><code>fetch('/api/items')
+  .then(r =&gt; r.json())
+  .then(data =&gt; console.log(data));</code></pre>
+      <h3>Manejo de datos en JSON</h3>
+      <p>JSON es un formato ligero de intercambio de datos. En JS usamos <code>JSON.stringify()</code> y <code>response.json()</code>.</p>
+    </div>
+    <div class="section-image">
+      <img src="img/json3.png" alt="JSON">
+    </div>
+    <div class="section-text1">
+      <h2>HTML y API REST</h2>
+      <p>HTML estructura la página y JS consume la API REST para mostrar datos dinámicos.</p>
+    </div>
+  </section>
+   <!-- SECCIÓN: JavaScript - objetos, destructuring y variables -->
+  <div class="gallery" id="servidores">
+    
+    <div class="gallery-content">
+      <h2>Programación en JavaScript</h2>
+      <p>JavaScript es un lenguaje dinámico usado en frontend y backend. Aquí vemos objetos, métodos, destructuring y las diferencias entre var/let/const.</p>
+      <h3>Objetos y métodos</h3>
+      <pre><code>const persona = {
+  nombre: 'Ana',
+  direccion: { ciudad: 'Cali', pais: 'Colombia' },
+  saludar() { return `Hola, soy ${this.nombre}`; }
+};</code></pre>
+      <h3>Destructuring</h3>
+      <pre><code>const { nombre, direccion: { ciudad } } = persona;
+const [a, b] = [1, 2];</code></pre>
+      <h3>var, let y const</h3>
+      <p><strong>var</strong> tiene alcance de función y puede redeclararse. <strong>let</strong> tiene alcance de bloque. <strong>const</strong> no permite reasignación.</p>
+    </div>
+    <div class="gallery-item">
+      <div class="image-container">
+        <img src="img/js.png" alt="Servidor" class="active">
+      </div>
+    </div>
+  </div>
+
+
+  <!-- SECCIÓN: Demo CRUD -->
+  <section class="info-section" id="demo">
+    <div class="info-box">
+      <h3>Frontend ↔ Backend</h3>
+      <p>Usa el formulario para crear items que se guardan en el servidor (en memoria).</p>
+      <div id="controls">
+        <input id="title" placeholder="Título" />
+        <input id="description" placeholder="Descripción" />
+        <button id="addBtn">Agregar</button>
+      </div>
+      <ul id="itemsList"></ul>
+    </div>
+    <div class="info-box">
+      <h3>Instrucciones</h3>
+      <p>1) Inicia el servidor backend: <code>cd backend &amp;&amp; npm install &amp;&amp; npm run dev</code></p>
+      <p>2) Abre esta página (index.html) con Live Server o desde el navegador.</p>
+      <p>3) Asegúrate que el backend esté en <code>http://localhost:4000</code>.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="container-footer">
+    <div class="hero">
+      <div class="hero-text">Proyecto Web - Integración</div>
+    </div>
+    <hr class="hr">
+    <div class="content">
+      <div class="section-footer">
+        <h3>Enlaces</h3>
+        <p><a href="#">Documentación</a></p>
+      </div>
+      <div class="section-footer">
+        <h3>Ayuda</h3>
+        <p>Contacto del desarrollador</p>
+      </div>
+      <div class="section-footer">
+        <h3>Acerca de</h3>
+        <a href="#">Más proyectos</a>
+      </div>
+    </div>
+    <hr class="hr">
+    <footer class="footer">
+      <div>ES | CO</div>
+      <div class="links"><a href="#">Privacidad</a><a href="#">Cookies</a><a href="#">Condiciones</a></div>
+      <div class="copyright">© 2025 Proyecto Web</div>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

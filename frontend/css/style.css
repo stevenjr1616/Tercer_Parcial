@@ -1,0 +1,946 @@
+/* Estilos generales */
+html, body {
+    overflow-x: hidden;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilos generales para el contenedor principal */
+
+body {
+    font-family: Arial, sans-serif; /* Define la fuente del texto como Arial, con una alternativa sans-serif */
+    line-height: 1.6; /* Establece el espacio entre líneas de texto en 1.6 veces el tamaño de la fuente */
+    color: #333; /* Define el color del texto como un gris oscuro (#333) */
+    background-color: #fff; /* Establece el color de fondo del documento en blanco (#fff) */
+    display: flex; /* Utiliza el modelo de diseño flexbox para el contenedor principal */
+    justify-content: center; /* Centra el contenido horizontalmente en el contenedor */
+    align-items: center; /* Centra el contenido verticalmente en el contenedor */
+    flex-direction: column; /* Organiza los elementos secundarios en una columna vertical */
+    margin: 0; /* Elimina los márgenes predeterminados del documento */
+    padding-top: 100px; /* Añade un relleno en la parte superior de 100px para ajustar el espacio con respecto a la barra superior y de navegación */
+}
+
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* Estilo para la barra superior (primer carrusel) */
+.top-bar {
+    background-color: #000; /* Establece el color de fondo de la barra en negro (#000) */
+    color: #fff; /* Define el color del texto en blanco (#fff) */
+    display: flex; /* Utiliza el modelo de diseño flexbox para la barra */
+    justify-content: space-between; /* Distribuye los elementos secundarios con espacio igual entre ellos */
+    align-items: center; /* Alinea los elementos secundarios verticalmente en el centro de la barra */
+    padding: 10px 30px; /* Añade un relleno de 10px arriba y abajo y 30px a los lados de la barra */
+    position: fixed; /* Fija la barra en la parte superior de la ventana de visualización */
+    top: 0; /* Posiciona la barra en la parte superior de la página */
+    width: 100%; /* Establece el ancho de la barra al 100% del contenedor */
+    z-index: 1000; /* Asegura que la barra esté por encima de otros elementos en la página */
+    transition: top 0.3s ease-in-out; /* Añade una transición suave al mover la barra hacia arriba o hacia abajo */
+    font-size: 14px; /* Define el tamaño de la fuente del texto en 14px */
+}
+
+/* Estilos para la barra superior con elementos de alineación y marquee */
+
+.top-bar-left,
+.top-bar-middle,
+.top-bar-right {
+    flex: 1; /* Hace que cada sección ocupe el mismo espacio disponible en el contenedor flex */
+    display: flex; /* Aplica el modelo de diseño flexbox a cada sección */
+    align-items: center; /* Alinea los elementos secundarios verticalmente en el centro */
+}
+
+/* Estilos específicos para la sección central de la barra superior */
+.top-bar-middle {
+    justify-content: center; /* Centra los elementos secundarios horizontalmente */
+    position: relative; /* Establece el contexto para posicionar elementos internos */
+    overflow: hidden; /* Oculta el contenido que desborda el contenedor */
+}
+
+/* Estilos específicos para la sección derecha de la barra superior */
+.top-bar-right {
+    justify-content: flex-end; /* Alinea los elementos secundarios al final del contenedor */
+}
+
+/* Estilos para los enlaces dentro de la barra superior */
+.top-bar a {
+    color: #fff; /* Define el color del texto de los enlaces como blanco (#fff) */
+    margin-left: 15px; /* Añade un margen izquierdo de 15px a los enlaces */
+    text-decoration: none; /* Elimina el subrayado de los enlaces */
+}
+
+/* Estilos para el contenedor marquee */
+.marquee {
+    display: flex; /* Aplica el modelo de diseño flexbox al contenedor marquee */
+    align-items: center; /* Alinea los elementos secundarios verticalmente en el centro */
+    justify-content: center; /* Centra los elementos secundarios horizontalmente */
+    overflow: hidden; /* Oculta el contenido que desborda el contenedor */
+    width: 100%; /* Establece el ancho del contenedor marquee al 100% del contenedor padre */
+    position: relative; /* Establece el contexto para posicionar elementos internos */
+}
+
+/* Estilos para el contenido del marquee */
+.marquee-content {
+    display: flex; /* Aplica el modelo de diseño flexbox al contenido del marquee */
+    white-space: nowrap; /* Evita que el contenido se divida en varias líneas */
+    transition: transform 0.5s ease-in-out; /* Añade una transición suave al transformar el contenido */
+}
+
+/* Estilos para los elementos individuales dentro del marquee */
+.marquee-item {
+    display: inline-block; /* Muestra los elementos de manera horizontal en línea */
+    padding: 0 50px; /* Añade un relleno horizontal de 50px a cada elemento */
+    min-width: 100%; /* Establece el ancho mínimo de cada elemento al 100% del contenedor marquee */
+    text-align: center; /* Centra el texto dentro de cada elemento */
+}
+
+/* Estilos para el contenedor de los controles del marquee */
+.marque {
+    position: absolute; /* Posiciona el contenedor de controles de manera absoluta */
+    display: flex; /* Aplica el modelo de diseño flexbox al contenedor de controles */
+    align-items: center; /* Alinea los controles verticalmente en el centro */
+    justify-content: space-between; /* Distribuye los controles con espacio igual entre ellos */
+    width: 100%; /* Establece el ancho del contenedor de controles al 100% del contenedor padre */
+    top: 50%; /* Posiciona el contenedor de controles a la mitad de la altura del contenedor marquee */
+    transform: translateY(-50%); /* Ajusta la posición vertical del contenedor de controles para centrarlo */
+    z-index: 10; /* Asegura que el contenedor de controles esté por encima de otros elementos */
+    pointer-events: none; /* Desactiva los eventos del puntero en el contenedor de controles */
+    transition: opacity 0.3s ease-in-out; /* Añade una transición suave a la opacidad del contenedor de controles */
+}
+
+/* Estilos para los botones dentro del contenedor de controles del marquee */
+.marque button {
+    background-color: rgba(0, 0, 0, 0.5); /* Define el color de fondo del botón con una transparencia del 50% */
+    color: white; /* Define el color del texto del botón como blanco */
+    border: none; /* Elimina el borde del botón */
+    padding: 5px 10px; /* Añade un relleno de 5px arriba y abajo, y 10px a los lados del botón */
+    cursor: pointer; /* Cambia el cursor a una mano cuando pasa sobre el botón */
+    font-size: 14px; /* Define el tamaño de la fuente del texto del botón como 14px */
+    pointer-events: auto; /* Activa los eventos del puntero en el botón */
+}
+
+/* Estilos para el estado hover del botón en el contenedor de controles del marquee */
+.marque button:hover {
+    background-color: rgba(0, 0, 0, 0.8); /* Cambia el color de fondo del botón a un negro más oscuro al pasar el cursor sobre el botón */
+}
+
+/* Estilos para mostrar los botones en el contenedor de controles cuando se hace hover en el marquee */
+.marquee:hover .marque button {
+    opacity: 1; /* Asegura que los botones sean completamente visibles al hacer hover en el marquee */
+    pointer-events: auto; /* Activa los eventos del puntero en los botones al hacer hover */
+}
+
+/* Estilo para la barra de navegación */
+.navbar {
+    position: fixed; /* Fija la barra de navegación en la parte superior de la ventana */
+    top: 40px; /* Posiciona la barra a 40px desde la parte superior de la ventana */
+    left: 0; /* Posiciona la barra en el borde izquierdo de la ventana */
+    width: 100%; /* Establece el ancho de la barra al 100% del contenedor */
+    background-color: #fff; /* Define el color de fondo de la barra como blanco */
+    z-index: 999; /* Asegura que la barra esté por encima de otros elementos */
+    display: flex; /* Utiliza el modelo de diseño flexbox para la barra */
+    justify-content: space-between; /* Distribuye el espacio entre los elementos de la barra */
+    align-items: center; /* Alinea los elementos verticalmente en el centro */
+    padding: 15px 30px; /* Añade relleno de 15px arriba y abajo, y 30px a los lados */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Añade una sombra sutil debajo de la barra */
+    height: 60px; /* Establece la altura de la barra en 60px */
+    overflow: hidden; /* Oculta cualquier contenido que desborde el contenedor */
+}
+
+/* Estilos para el menú de navegación dentro de la barra */
+.navbar nav ul {
+    display: flex; /* Utiliza el modelo de diseño flexbox para la lista de navegación */
+    list-style: none; /* Elimina los puntos de lista predeterminados */
+    padding: 0; /* Elimina el relleno de la lista */
+    margin: 0; /* Elimina el margen de la lista */
+    align-items: center; /* Alinea los elementos verticalmente en el centro */
+    height: 100%; /* Establece la altura de la lista al 100% del contenedor */
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.navbar nav ul li {
+    margin-right: 20px; /* Añade un margen derecho de 20px a cada elemento de la lista */
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.navbar nav ul li a {
+    text-decoration: none; /* Elimina el subrayado de los enlaces */
+    color: #000; /* Define el color del texto de los enlaces como negro */
+    font-weight: bold; /* Establece el peso de la fuente en negrita */
+    font-size: 17px;
+}
+
+.navbar nav ul li a:hover {
+    text-decoration: underline; /* Añade un subrayado a los enlaces al pasar el cursor sobre ellos */
+}
+
+/* Estilos para los iconos en la barra de navegación */
+.navbar-icons {
+    display: flex; /* Utiliza el modelo de diseño flexbox para los iconos */
+    align-items: center; /* Alinea los iconos verticalmente en el centro */
+}
+
+.navbar-icons a {
+    margin-left: 15px; /* Añade un margen izquierdo de 15px a los enlaces de iconos */
+    display: inline-flex; /* Muestra los enlaces de iconos en línea flexiblemente */
+    align-items: center; /* Alinea los iconos verticalmente en el centro */
+}
+
+.navbar-icons img {
+    width: 20px; /* Establece el ancho de los iconos en 30px */
+    height: 20px; /* Establece la altura de los iconos en 30px */
+    max-height: 20px; /* Establece una altura máxima de 40px para los iconos */
+    object-fit: contain; /* Ajusta el contenido de los iconos para que se ajuste dentro de sus dimensiones */
+}
+
+
+@media (min-width: 1920px) and (min-height: 1080px) {
+    .navbar-icons img {
+        width: 10px;
+        height: 10px;
+    }
+}
+
+.logo {
+    max-width: 20px;
+}
+
+/* Barra social */
+/* Estilos para la barra social */
+.social-bar {
+    position: fixed; /* Fija la barra social en la ventana de visualización */
+    top: 50%; /* Posiciona la barra a la mitad de la altura de la ventana */
+    right: 20px; /* Posiciona la barra a 20px desde el borde derecho de la ventana */
+    transform: translateY(-50%); /* Ajusta la posición vertical de la barra para centrarla */
+    display: flex; /* Utiliza el modelo de diseño flexbox para la barra social */
+    flex-direction: column; /* Organiza los elementos de la barra social en una columna */
+    z-index: 1000; /* Asegura que la barra social esté por encima de otros elementos */
+    transition: right 0.3s; /* Añade una transición suave al mover la barra social */
+}
+
+/* Estilos para los enlaces en la barra social */
+.social-bar a {
+    margin: 10px 0; /* Añade un margen vertical de 10px a los enlaces */
+}
+
+/* Estilos para las imágenes en la barra social */
+.social-bar img {
+    width: 30px; /* Establece el ancho de las imágenes en 40px */
+    height: 30px; /* Establece la altura de las imágenes en 40px */
+    transition: transform 0.3s; /* Añade una transición suave al transformar las imágenes */
+}
+
+.social-bar img:hover {
+    transform: scale(1.2); /* Amplía las imágenes en un 20% al pasar el cursor sobre ellas */
+}
+
+/* Estilos para el botón de alternar en la barra social */
+.toggle-btn {
+    position: absolute; /* Posiciona el botón de alternar de manera absoluta */
+    top: 10px; /* Posiciona el botón a 10px desde la parte superior del contenedor */
+    right: -40px; /* Posiciona el botón a -40px desde el borde derecho del contenedor */
+    background: #333; /* Define el color de fondo del botón como gris oscuro */
+    color: #fff; /* Define el color del texto del botón como blanco */
+    border: none; /* Elimina el borde del botón */
+    padding: 10px; /* Añade un relleno de 10px alrededor del contenido del botón */
+    cursor: pointer; /* Cambia el cursor a una mano cuando pasa el cursor sobre el botón */
+    font-size: 20px; /* Establece el tamaño de la fuente del botón en 20px */
+    border-radius: 50%; /* Hace que el botón tenga bordes redondeados */
+    transition: right 0.3s; /* Añade una transición suave al mover el botón */
+}
+
+.social-bar.closed {
+    right: -60px; /* Posiciona la barra social fuera de la vista cuando está cerrada */
+}
+
+.social-bar.closed .toggle-btn {
+    right: 0; /* Posiciona el botón de alternar en el borde derecho cuando la barra está cerrada */
+}
+
+/* Sección principal con carrusel y texto superpuesto */
+.main-banner,
+.carousel {
+    max-width: 100%;
+    height: 100%;
+    margin: 2%;
+    overflow: hidden;
+    position: relative;
+    background-color: #ffffff;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.text-overlay, .text-overlay2 {
+    position: absolute;
+    bottom: 20%;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.text-overlay {
+    right: 6%;
+    max-width: 40%;
+}
+
+.text-overlay h1 {
+    font-size: 29px;
+}
+
+.text-overlay h2 {
+    font-size: 36px;
+}
+
+.text-overlay2 {
+    left: 0;
+    max-width: 40%;
+}
+
+.text-overlay2 h1 {
+    font-size: 19px;
+}
+
+.text-overlay2 h2 {
+    font-size: 38px;
+}
+
+.controls {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+.controls button {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.controls button:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Media query para 1920x1080 */
+@media (min-width: 1920px) and (min-height: 1080px) {
+    body {
+        padding-top: 120px; /* Ajusta el padding superior según sea necesario */
+    }
+
+    .top-bar {
+        font-size: 16px;
+        padding: 15px 40px;
+    }
+
+    .navbar {
+        padding: 20px 40px;
+    }
+
+    .carousel {
+        height: 600px; /* Ajusta la altura del carrusel para pantallas más grandes */
+    }
+
+    .text-overlay h2, .text-overlay2 h2 {
+        font-size: 40px; /* Ajusta el tamaño del texto según la resolución */
+    }
+
+    .text-overlay p, .text-overlay2 p {
+        font-size: 18px;
+    }
+
+    .slides {
+        transition: transform 0.7s ease-in-out; /* Transición más suave en pantallas grandes */
+    }
+}
+
+/*segundadivicion*/
+
+.container-estilo {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    margin: 3%;
+}
+
+.container-estilo h1 {
+    text-align: left; /* Alinea el título a la izquierda */
+    margin-bottom: 20px; /* Espacio debajo del título */
+}
+
+.categories-container {
+    display: flex;
+    justify-content: space-around; /* Alinea las categorías horizontalmente */
+}
+
+.category {
+    text-align: left;
+    margin-bottom: 20px;
+   
+}
+
+.category h3 {
+    margin-bottom: 10px;
+}
+
+.product {
+    width: 350px;
+    height: 350px;
+}
+
+.product img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Estilos para pantallas de 1920x1080 */
+@media screen and (min-width: 1920px) and (min-height: 1080px) {
+    .container-estilo {
+        padding: 40px;
+    }
+
+    .product {
+        width: 250px;
+        height: 250px;
+    }
+
+    .category h3 {
+        font-size: 24px;
+    }
+}
+
+.gallery {
+    background-color: #fbf9f9;
+    display: flex;
+    align-items: center; /* Centra verticalmente */
+    margin: 3%;
+}
+
+.gallery-item {
+    position: relative;
+    margin-top: 0px;
+    width: 500px; /* Ajusta el tamaño según sea necesario */
+    height: 500px; /* Ajusta el tamaño según sea necesario */
+}
+
+.image-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.image-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.5s ease;
+    opacity: 0;
+}
+
+.image-container img.active {
+    opacity: 1;
+}
+
+.gallery-item:hover .image-container img:nth-child(1) {
+    opacity: 0;
+}
+
+.gallery-item:hover .image-container img:nth-child(2) {
+    opacity: 1;
+}
+
+.gallery-item:hover .image-container img:nth-child(3) {
+    opacity: 0;
+}
+
+/* Asegúrate de que solo cambie la imagen dentro del .gallery-item hover */
+.gallery-item:hover .image-container img:nth-child(9) {
+    opacity: 0;
+}
+
+.gallery-item:hover .image-container img:nth-child(10) {
+    opacity: 1;
+}
+
+.gallery-item:hover .image-container img:nth-child(3) {
+    opacity: 0;
+}
+
+.gallery-content {
+    position: relative;
+    top: 50px; 
+    margin-bottom: 30px;
+    width: 60%; /* Ajusta el ancho del contenedor para que quede dentro del área blanca */
+    margin-right: auto; /* Centra el contenedor en el área blanca */
+    margin: 3%;
+}
+
+.gallery-content h2 {
+    font-size: 200%;
+    margin-bottom: 10px;
+    color: #000000;
+}
+
+/* Estilos para pantallas de 1920x1080 */
+@media screen and (min-width: 1920px) and (min-height: 1080px) {
+    .gallery-item {
+        width: 600px; /* Ajusta el tamaño para pantallas grandes */
+        height: 600px;
+    }
+
+    .gallery-content {
+        width: 70%; /* Ancho mayor para pantallas más grandes */
+        top: 80px; /* Ajuste adicional para la posición */
+    }
+
+    .gallery-content h2 {
+        font-size: 250%; /* Texto más grande en pantallas grandes */
+    }
+}
+
+/**/
+.terceradivision h2 {
+    font-size: 200%;
+    margin-bottom: 10px;
+    color: #000000;
+    margin: 3%;
+    margin-top: 50px;
+}
+
+.section {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; /* Todas las columnas de igual tamaño para un mejor centrado */
+    gap: 0; /* Sin espacio entre columnas para acercar imágenes y texto */
+    align-items: center; /* Alinea verticalmente al centro */
+    justify-items: center; /* Alinea horizontalmente al centro */
+    margin: 3%;
+}
+
+.section-image {
+    display: flex;
+    justify-content: center; /* Centra la imagen horizontalmente */
+    align-items: center; /* Centra la imagen verticalmente */
+}
+
+.section-image img {
+    max-width: 100%; /* Asegura que las imágenes no se desborden */
+    height: auto; /* Mantiene la proporción de las imágenes */
+    width: 500px; /* Ajuste de ancho para mantener las imágenes más compactas */
+    height: 500px; /* Ajuste de altura */
+}
+
+.section-text {
+    background-color: #fdf5e6; /* Colores de fondo para diferenciar las secciones */
+    padding: 40px; /* Reducido para hacer que todo esté más junto */
+    text-align: center;
+    color: #000000; /* Asegura que el texto sea legible */
+    display: flex;
+    flex-direction: column; /* Asegura que los elementos hijos se alineen verticalmente */
+    justify-content: center; /* Centra los elementos dentro */
+    width: 500px; /* Ajuste de ancho para mantener las imágenes más compactas */
+    height: 500px; /* Ajuste de altura */
+}
+
+.section-text1 {
+    background-color: #b5a28f; /* Diferente color de fondo para la segunda sección */
+    padding: 40px; /* Reducido para hacer que todo esté más junto */
+    text-align: center;
+    color: #ffffff; /* Asegura que el texto sea legible */
+    display: flex;
+    flex-direction: column; /* Asegura que los elementos hijos se alineen verticalmente */
+    justify-content: center; /* Centra los elementos dentro */
+    width: 500px; /* Ajuste de ancho para mantener las imágenes más compactas */
+    height: 500px; /* Ajuste de altura */
+}
+
+.section-text h1 {
+    font-size: 300%; /* Ajuste de tamaño de fuente para caber mejor */
+    margin-bottom: 5px; /* Reducido para juntar más los elementos */
+}
+
+.section-text1 h2 {
+    font-size: 100%; /* Ajuste de tamaño de fuente para caber mejor */
+    margin-bottom: 5px; /* Reducido para juntar más los elementos */
+}
+
+.section-text1 h2 span {
+    font-size: 300%;
+    display: block;
+    margin-top: 5px; /* Reducido para juntar más los elementos */
+}
+
+.section-text p,
+.section-text1 p {
+    margin-bottom: 5px; /* Reducido para juntar más los elementos */
+    font-size: 1em;
+}
+
+button {
+    padding: 8px 16px; /* Botones más pequeños */
+    font-size: 1em;
+    border: 1%;
+    background-color: #000;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 0px;
+}
+
+.boton1 {
+    padding: 8px 16px; /* Botones más pequeños */
+    font-size: 1em;
+    border: none;
+    background-color: #fffdfd;
+    color: #000000;
+    cursor: pointer;
+    border-radius: 0px;
+}
+
+button:hover {
+    background-color: #ffffff;
+    color: #000000; /* Cambia el color del texto a blanco */
+    border-color: #000;
+}
+
+.boton1:hover {
+    background-color: #000000;
+    color: #ffffff; /* Cambia el color del texto a blanco */
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 5px; /* Espacio más reducido entre los botones */
+}
+
+/* Estilos para pantallas de 1920x1080 */
+@media screen and (min-width: 1920px) and (min-height: 1080px) {
+    .section-image img,
+    .section-text,
+    .section-text1 {
+        width: 600px; /* Aumenta el ancho para pantallas grandes */
+        height: 600px; /* Aumenta la altura para pantallas grandes */
+    }
+
+    .section-text h1 {
+        font-size: 350%; /* Texto más grande en pantallas grandes */
+    }
+
+    .section-text1 h2 span {
+        font-size: 350%; /* Texto más grande para el span */
+    }
+
+    .terceradivision h2 {
+        font-size: 250%; /* Aumenta el tamaño de fuente en pantallas grandes */
+    }
+}
+
+/**/
+/* Sección de Información */
+.info-section {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+    margin-top: 5px;
+}
+
+.info-box {
+    text-align: center;
+    max-width: 600px;
+    display: flex; /* Flexbox para alinear el contenido internamente */
+    flex-direction: column; /* Columnas para ordenar los elementos verticalmente */
+    align-items: center; /* Centrar los elementos horizontalmente */
+    height: auto; /* Altura automática para ajustar al contenido */
+    padding: 20px;
+    box-sizing: border-box; /* Incluye padding en el cálculo de altura */
+}
+
+.info-box img {
+    width: 40px;
+    margin-bottom: 10px; /* Espacio debajo de la imagen */
+    flex-shrink: 0; /* Asegura que la imagen no se reduzca */
+}
+
+.info-box h3 {
+    margin: 10px 0; /* Margen ajustado para el título */
+    font-size: 1.2em;
+    flex-shrink: 0; /* Asegura que el título no se reduzca */
+}
+
+.info-box p {
+    color: #555;
+    font-size: 0.9em;
+    margin: 0; /* Elimina márgenes del párrafo */
+    padding: 5px 0; /* Agrega un pequeño padding para el espaciado */
+    flex-grow: 1; /* Hace que el párrafo ocupe el espacio disponible */
+    flex-shrink: 0; /* Asegura que el texto no se reduzca */
+}
+
+.info-box a {
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0; /* Elimina margen superior del enlace */
+    padding: 5px 0; /* Agrega un pequeño padding para el espaciado */
+    flex-shrink: 0; /* Asegura que el enlace no se reduzca */
+}
+
+/* Estilos para pantallas de 1920x1080 */
+@media screen and (min-width: 1920px) and (min-height: 1080px) {
+    .info-section {
+        padding: 40px; /* Aumenta el padding en pantallas grandes */
+        margin-top: 150px; /* Ajusta el margen superior */
+    }
+
+    .info-box {
+        max-width: 700px; /* Aumenta el tamaño máximo del contenedor */
+        padding: 30px; /* Aumenta el padding interno */
+    }
+
+    .info-box img {
+        width: 60px; /* Imagen más grande en pantallas grandes */
+        margin-bottom: 15px; /* Ajusta el espacio debajo de la imagen */
+    }
+
+    .info-box h3 {
+        font-size: 1.5em; /* Aumenta el tamaño del título */
+        margin: 15px 0; /* Ajusta los márgenes del título */
+    }
+
+    .info-box p {
+        font-size: 1.1em; /* Texto más grande en pantallas grandes */
+        padding: 10px 0; /* Ajusta el padding del párrafo */
+    }
+
+    .info-box a {
+        font-size: 1.1em; /* Enlace más grande */
+        padding: 10px 0; /* Ajusta el padding del enlace */
+    }
+}
+
+/* Sección de Colección */
+.collection-section {
+    background: #fdf5e6; /* Color crema pastel */
+    text-align: center;
+    margin-top: -30px;
+}
+
+
+.collection-content {
+    position: relative;
+    top: 200px;
+    margin-bottom: 30px;
+    text-align: center; /* Cambia el texto a alineación izquierda */
+    width: 60%; /* Ajusta el ancho del contenedor para que quede dentro del área blanca */
+    margin-left: auto; /* Centra el contenedor en el área blanca */   
+    
+}
+
+.collection-content h2 {
+    font-size: 300%;
+    margin-bottom: 10px;
+    color: #000000;
+}
+
+.collection-content p {
+    font-size: 107%;
+    color: #000000;
+}
+
+.collection-content .button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #000;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 20px;
+    border: 5%;
+}
+
+.collection-content .button:hover{
+    background-color: transparent;
+    color: #000000; /* Cambia el color del texto a blanco */
+    border-color: #000;
+}
+
+.image-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 0px;
+}
+
+/* Estilos específicos para cada imagen */
+.img4 {
+    width: 300px;
+    height: 400px;
+} 
+
+
+/* Estilos para pantallas de 1920x1080 */
+@media screen and (min-width: 1920px) and (min-height: 1080px) {
+    .collection-section {
+        padding: 80px 0; /* Aumenta el padding para pantallas grandes */
+    }
+
+    .collection-content {
+        top: 250px; /* Ajusta la posición del contenido */
+        width: 70%; /* Aumenta el ancho del contenido */
+    }
+
+    .collection-content h2 {
+        font-size: 350%; /* Aumenta el tamaño de fuente del título */
+    }
+
+    .collection-content p {
+        font-size: 120%; /* Aumenta el tamaño de fuente del párrafo */
+    }
+
+    .collection-content .button {
+        padding: 15px 30px; /* Aumenta el padding del botón */
+        font-size: 1.2em; /* Ajusta el tamaño de fuente del botón */
+    }
+
+    .image-gallery {
+        gap: 20px; /* Agrega más espacio entre las imágenes */
+    }
+
+    .img4 {
+        width: 100%; /* Aumenta el tamaño de las imágenes */
+        height: 100%;
+    } 
+}
+
+
+/* Contenedor del pie de página */
+.container-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.hero {
+    display: flex;
+    justify-content: center; /* Centra el bloque de texto horizontalmente */
+    align-items: center; /* Centra el bloque de texto verticalmente */
+    height: 300px;
+}
+
+.hero-text {
+    text-align: center; /* Centra el texto horizontalmente */
+    font-size: 5rem; /* Tamaño grande para las letras */
+    font-weight: 900; /* Mayor grosor para las letras */
+    text-transform: uppercase; /* Texto en mayúsculas */
+    margin: 0; /* Sin márgenes para centrarlo mejor */
+    max-width: 100%; /* Asegura que el texto ocupe todo el ancho */
+    color: #000; /* Color negro */
+    line-height: 0.85; /* Reduce el espacio entre las líneas */
+    letter-spacing: -0.05em; /* Compacta ligeramente el texto */
+}
+
+.content {
+    display: flex;
+    justify-content: flex-start; /* Alinea los elementos a la izquierda */
+    align-items: flex-start;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.section-footer {
+    z-index: 2; /* Asegura que la sección del footer esté por encima de la imagen */
+    width: 60%;
+    padding: 20px;
+    border-right: 1px solid #ddd;
+}
+
+.section-footer:last-child {
+    border-right: none;
+}
+
+.section-footer h3,h4 {
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+.hr {
+    width: 100%;
+    border-top: 1px solid #ddd;
+    margin-top: 40px;
+}
+
+.footer {
+    background-color: #ffffff;
+    color: rgb(0, 0, 0);
+    text-align: center;
+    padding: 10px;
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.flag {
+    display: inline-block;
+}
+
+.links {
+    display: flex;
+}
+
+.links a {
+    color: rgb(0, 0, 0);
+    text-decoration: none;
+    margin-right: 15px;
+}
+
+
+@media (max-width: 1920px) {
+    footer {
+        padding: 10px;
+        font-size: 14px;
+    }
+}
+
+@media (min-width: 1920px) {
+    footer {
+        padding: 20px;
+        font-size: 16px;
+    }
+}
+
+
+
